@@ -1,5 +1,17 @@
 # Profile APIのテスト
 
+| テストファイル | 対象 |
+| --- | --- |
+| `profile.create.test.ts` | プロフィール作成、重複 ID、作成フラグ |
+| `profile.update.test.ts` | プロフィール更新とエラー応答 |
+| `profile.delete.test.ts` | プロフィール削除とエラー応答 |
+| `profile.resolve.test.ts` | 複数 ID の差分解決 |
+| `profile.lifecycle.test.ts` | 作成・更新・削除と各段階の GET |
+| `profile.repository.test.ts` | Prisma と Redis をモックした Repository の検証 |
+| `integration/profiles.test.ts` | 実 PostgreSQL・Redis を使った競合制御とキャッシュの検証 |
+
+`services/profile-server` で実行します。単体テストを1ファイルに絞る場合は、例えば `npm test -- tests/profile.lifecycle.test.ts` を使います。
+
 ## 単体テスト・型チェック
 
 ```bash
